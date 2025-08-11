@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "tarifario",
+    "name": "Tarifa LITO",
+    "icon": "./assets/images/icon.png",
     "slug": "tarifario",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
     "scheme": "tarifario",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -16,7 +16,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.josemoreno7.tarifario"
     },
     "web": {
       "bundler": "metro",
@@ -37,6 +37,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4482fb50-9feb-400e-a1c1-4490cae477f4"
+      }
     }
   }
 }

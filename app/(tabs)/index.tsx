@@ -1,16 +1,16 @@
+import { Picker } from '@react-native-picker/picker';
 import React, { useState } from 'react';
 import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  ScrollView,
   Alert,
   KeyboardAvoidingView,
   Platform,
-  TouchableOpacity
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
 
 type Rango =
   | '1-4'
@@ -49,7 +49,7 @@ const tarifario: TarifarioData = {
 
 export default function TarifarioCalculator() {
   const [servicio, setServicio] = useState<'guiado' | 'transfer'>('guiado');
-  const [subServicio, setSubServicio] = useState<GuiadoSubServicio | TransferSubServicio>('4');
+  const [subServicio, setSubServicio] = useState<string>('4');
   const [pax, setPax] = useState('');
   const [resultado, setResultado] = useState<null | {
     tarifaTotal: string;
@@ -80,7 +80,8 @@ export default function TarifarioCalculator() {
     else if (numPax >= 25 && numPax <= 29) rango = '25-29';
     else if (numPax >= 30) rango = '30+';
 
-    const servicioData = tarifario[servicio][subServicio as any];
+    // Solución al error TypeScript
+    const servicioData = (tarifario[servicio] as any)[subServicio];
     const tarifa = servicioData[rango];
 
     const total = rango === '30+' ? tarifa * numPax : tarifa;
@@ -138,7 +139,7 @@ export default function TarifarioCalculator() {
           <Picker
             selectedValue={subServicio}
             onValueChange={(itemValue) => {
-              setSubServicio(itemValue as any);
+              setSubServicio(itemValue);
               setResultado(null);
             }}
             style={styles.picker}
@@ -154,7 +155,7 @@ export default function TarifarioCalculator() {
             value={pax}
             onChangeText={setPax}
             placeholder="Ej: 12"
-            placeholderTextColor="#999"
+            placeholderTextColor="#666"
             keyboardType="numeric"
           />
 
@@ -169,13 +170,13 @@ export default function TarifarioCalculator() {
 
         {resultado && (
           <View style={styles.resultado}>
-            <Text style={styles.resultText}>📌 Resultado:</Text>
+            <Text style={styles.resultTitle}>📌 Resultado:</Text>
             <Text style={styles.resultText}>Servicio: {resultado.servicio.toUpperCase()}</Text>
             <Text style={styles.resultText}>SubServicio: {resultado.subServicio}</Text>
             <Text style={styles.resultText}>PAX: {resultado.pax}</Text>
             <Text style={styles.resultText}>Rango: {resultado.rango}</Text>
-            <Text style={styles.resultText}>Total: ${resultado.tarifaTotal} USD</Text>
-            <Text style={styles.resultText}>Por Persona: ${resultado.tarifaPorPax} USD</Text>
+            <Text style={styles.resultHighlight}>Total: ${resultado.tarifaTotal} USD</Text>
+            <Text style={styles.resultHighlight}>Por Persona: ${resultado.tarifaPorPax} USD</Text>
           </View>
         )}
       </ScrollView>
@@ -186,7 +187,7 @@ export default function TarifarioCalculator() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#f8f9fa',
     paddingHorizontal: 20,
   },
   header: {
@@ -194,7 +195,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: 'bold',
     color: '#2c3e50',
   },
@@ -203,43 +204,71 @@ const styles = StyleSheet.create({
   },
   label: {
     marginTop: 15,
+    marginBottom: 8,
     fontWeight: '600',
-    color: '#34495e',
+    fontSize: 16,
+    color: '#2c3e50',
   },
   picker: {
-    backgroundColor: '#ecf0f1',
-    marginTop: 5,
-    borderRadius: 5,
+    backgroundColor: '#ffffff',
+    marginBottom: 5,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
   },
   input: {
-    backgroundColor: '#ecf0f1',
-    marginTop: 5,
-    borderRadius: 5,
-    paddingHorizontal: 10,
-    height: 40,
+    backgroundColor: '#ffffff',
+    borderRadius: 8,
+    paddingHorizontal: 15,
+    height: 50,
+    fontSize: 16,
     color: '#2c3e50',
+    borderWidth: 1,
+    borderColor: '#ddd',
   },
   button: {
     backgroundColor: '#3498db',
     marginTop: 20,
-    padding: 12,
-    borderRadius: 5,
+    padding: 15,
+    borderRadius: 8,
     alignItems: 'center',
   },
   buttonText: {
-    color: '#fff',
+    color: '#ffffff',
     fontWeight: '700',
+    fontSize: 16,
   },
   resultado: {
     marginTop: 30,
-    padding: 15,
-    backgroundColor: '#dff9fb',
-    borderRadius: 8,
-    borderColor: '#7ed6df',
-    borderWidth: 1,
+    padding: 20,
+    backgroundColor: '#ffffff',
+    borderRadius: 12,
+    borderColor: '#27ae60',
+    borderWidth: 2,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  resultTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#27ae60',
+    marginBottom: 10,
   },
   resultText: {
-    color: '#34495e',
-    marginBottom: 5,
+    color: '#2c3e50',
+    marginBottom: 8,
+    fontSize: 15,
+  },
+  resultHighlight: {
+    color: '#27ae60',
+    marginBottom: 8,
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
