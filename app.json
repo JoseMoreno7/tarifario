@@ -13,7 +13,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "foregroundImage": "./assets/images/icon-adaptive-foreground.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.josemoreno7.tarifario"

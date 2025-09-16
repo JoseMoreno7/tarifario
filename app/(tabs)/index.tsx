@@ -84,12 +84,16 @@ export default function TarifarioCalculator() {
     const servicioData = (tarifario[servicio] as any)[subServicio];
     const tarifa = servicioData[rango];
 
+    const roundToTwo =  (num: number) => {
+      return Math.round(num * 100)/100;
+    };
+    
     const total = rango === '30+' ? tarifa * numPax : tarifa;
     const porPax = total / numPax;
 
     setResultado({
-      tarifaTotal: total.toFixed(2),
-      tarifaPorPax: porPax.toFixed(2),
+      tarifaTotal: roundToTwo(total).toFixed(2),
+      tarifaPorPax: roundToTwo(porPax).toFixed(2),
       servicio,
       subServicio,
       pax: numPax,
@@ -113,51 +117,53 @@ export default function TarifarioCalculator() {
         ];
   };
 
+  
+
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 100 }}>
         <View style={styles.header}>
-          <Text style={styles.title}>🧾 Tarifario 2025</Text>
+          <Text style={styles.title}>Tarifario</Text>
         </View>
 
         <View style={styles.formContainer}>
-          <Text style={styles.label}>Tipo de Servicio:</Text>
+          <Text style={styles.label}>Servicio:</Text>
           <Picker
+            mode="dropdown"                 // 👈 clave
             selectedValue={servicio}
-            onValueChange={(itemValue) => {
-              setServicio(itemValue as 'guiado' | 'transfer');
-              setSubServicio(itemValue === 'guiado' ? '4' : 'lunch');
-              setResultado(null);
-            }}
-            style={styles.picker}
+            onValueChange={(v) => { /* ... */ }}
+            style={[styles.picker, styles.textDark]}
+            dropdownIconColor="#111"
           >
-            <Picker.Item label="Servicio de Guiado" value="guiado" />
-            <Picker.Item label="Servicio de Transfer / Escort" value="transfer" />
+            <Picker.Item label="Servicio de Guiado" value="guiado" color="#111" />
+            <Picker.Item label="Servicio de Transfer / Escort" value="transfer" color="#111" />
           </Picker>
 
-          <Text style={styles.label}>Servicio Específico:</Text>
+
+          <Text style={styles.label}>Tiempo:</Text>
           <Picker
+            mode="dropdown"
             selectedValue={subServicio}
-            onValueChange={(itemValue) => {
-              setSubServicio(itemValue);
-              setResultado(null);
-            }}
-            style={styles.picker}
+            onValueChange={(v) => { /* ... */ }}
+            style={[styles.picker, styles.textDark]}
+            dropdownIconColor="#111"
           >
-            {getSubServicios().map((item) => (
-              <Picker.Item key={item.value} label={item.label} value={item.value} />
+            {getSubServicios().map(i => (
+              <Picker.Item key={i.value} label={i.label} value={i.value} color="#111" />
             ))}
           </Picker>
 
-          <Text style={styles.label}>Cantidad de PAX:</Text>
+
+          <Text style={styles.label}>PAX:</Text>
           <TextInput
-            style={styles.input}
+            style={[styles.input, styles.textDark]}
             value={pax}
             onChangeText={setPax}
             placeholder="Ej: 12"
-            placeholderTextColor="#666"
-            keyboardType="numeric"
+            placeholderTextColor="#6B7280"
+            selectionColor="#111"
           />
+
 
           <TouchableOpacity style={styles.button} onPress={calcularTarifa}>
             <Text style={styles.buttonText}>Calcular Tarifa</Text>
@@ -172,7 +178,7 @@ export default function TarifarioCalculator() {
           <View style={styles.resultado}>
             <Text style={styles.resultTitle}>📌 Resultado:</Text>
             <Text style={styles.resultText}>Servicio: {resultado.servicio.toUpperCase()}</Text>
-            <Text style={styles.resultText}>SubServicio: {resultado.subServicio}</Text>
+            <Text style={styles.resultText}>Tiempo: {resultado.subServicio}</Text>
             <Text style={styles.resultText}>PAX: {resultado.pax}</Text>
             <Text style={styles.resultText}>Rango: {resultado.rango}</Text>
             <Text style={styles.resultHighlight}>Total: ${resultado.tarifaTotal} USD</Text>
@@ -271,4 +277,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
   },
+
+  textDark: { color: '#111111' },
 });

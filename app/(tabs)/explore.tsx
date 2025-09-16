@@ -97,6 +97,30 @@ export default function TabTwoScreen() {
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',    // fondo blanco real
+    paddingHorizontal: 20,
+  },
+  picker: {
+    backgroundColor: '#FFFFFF',
+    marginBottom: 5,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#D1D5DB',        // gris claro
+  },
+  input: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 8,
+    paddingHorizontal: 15,
+    height: 50,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: '#D1D5DB',
+  },
+
+  textDark: { color: '#111111' },
+
   headerImage: {
     color: '#808080',
     bottom: -90,
